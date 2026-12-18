@@ -16,7 +16,7 @@ To build on macOS with Python 3.12 and uv:
     python build_desktop.py
     python install_desktop.py
 
-The build writes `dist/Disk Scan.app`. It replaces only an earlier build with the matching bundle ID and ownership marker, and keeps a timestamped copy. The installer checks the app identity before copying it to `~/Applications`; it refuses unmarked or unrelated apps and keeps a timestamped copy of an owned install. PyInstaller applies an ad-hoc signature. The app has no Apple Developer ID signature and is not notarized. macOS may ask you to approve opening it. Build on macOS for its Cocoa window. The bundle includes third-party license notices.
+The build writes `dist/Disk Scan.app`. It replaces only an earlier build with the matching bundle ID and ownership marker, and keeps a timestamped copy. The installer checks the app identity before copying it to `~/Applications`; it refuses unmarked or unrelated apps and keeps a timestamped copy of an owned install. PyInstaller applies an ad-hoc signature by default. The app has no Apple Developer ID signature and is not notarized. macOS may ask you to approve opening it. Build on macOS for its Cocoa window. The bundle includes third-party license notices.
 
 After install, open `~/Applications/Disk Scan.app` in Finder. The bundle includes its Python runtime, so the app does not need a separate Python install, browser, or server command. Quit with Command-Q or close its window. To uninstall, move the app to Trash. Local settings and demo data in `~/.disk-evidence` remain.
 
@@ -58,3 +58,7 @@ Tests check duplicate and name grouping, successive growth, and symlink boundari
 ## Data and license
 
 The demo data is synthetic. Scan history and settings stay in the local runtime folder. That folder is not part of this repository. Original code is under the MIT License. See LICENSE.
+
+## Keep macOS permissions across local builds
+
+To reuse a signing identity, save its 40-character certificate SHA-1 fingerprint in `~/.config/macos-app-signing/io.github.gmperkinsmba.disk-evidence`. Use a code-signing identity in your Mac keychain. Keep the private key in Keychain. Run the usual build command. The first change of identity can require new privacy approvals. If the configured signature fails verification, the build stops.

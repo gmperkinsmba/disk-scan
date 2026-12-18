@@ -9,3 +9,7 @@ The app stores only local settings and prior sizes outside the product folder. D
 ## Data choice
 
 No external service or credentials are needed. Demo data is generated locally. Runtime state is private to the current account and excluded from version control.
+
+## Local signing
+
+The optional per-app certificate fingerprint selects the same Keychain identity on each Mac build. The bundle identifier stays fixed. Signing failures stop the build.
